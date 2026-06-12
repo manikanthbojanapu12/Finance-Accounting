@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Client Wealth Terminal</title>
+    <link rel="icon" href="./bg remove.webp">
+
+    <link rel="stylesheet" href="customer.css">
+    <link rel="stylesheet" href="./root.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* SPA Layout View Engine Styling */
+        .view-content {
+            display: none;
+        }
+        .view-content.active-view {
+            display: block;
+        }
+        
+        .explanation-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        .explanation-card h2 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .explanation-card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            max-width: 800px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="dashboard">
+
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="sidebar">
+            <div class="aside-brand">
+                <div class="brand-inner">
+                    <h3>Stackly<span>Wealth</span></h3>
+                    <div class="user-tag">Client Portal</div>
+                </div>
+            </div>
+
+            <nav class="aside-nav">
+                <ul>
+                    <li class="nav-tab active" onclick="switchView('overview', this)">
+                        <a href="javascript:void(0)">
+                            <i class="material-icons">dashboard</i>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab" onclick="switchView('saved-funds', this)">
+                        <a href="javascript:void(0)">
+                            <i class="material-icons">favorite_border</i>
+                            <span>Saved Funds</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab" onclick="switchView('consultations', this)">
+                        <a href="javascript:void(0)">
+                            <i class="material-icons">calendar_month</i>
+                            <span>Consultations</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab" onclick="switchView('advisor-chat', this)">
+                        <a href="javascript:void(0)">
+                            <i class="material-icons">chat_bubble_outline</i>
+                            <span>Advisor Chat</span>
+                            <span class="nav-badge">2</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab" onclick="switchView('market-alerts', this)">
+                        <a href="javascript:void(0)">
+                            <i class="material-icons">notifications_none</i>
+                            <span>Market Alerts</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="aside-user">
+                <div class="user-card-inner">
+                    <div class="user-avatar"></div>
+                    <div class="user-meta">
+                        <span id="user-display-name">Client Account</span>
+                        <span id="user-display-email">customer@example.com</span>
+                    </div>
+                    <button class="logout-icon" title="Logout" onclick="window.location.href='./index.html'">
+                        <i class="material-icons">logout</i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN TERMINAL VIEWPORT -->
+        <main>
+
+            <div class="mobile-header">
+                <div class="mobile-logo">
+                    <h3>Stackly<span>Wealth</span></h3>
+                </div>
+                <button id="hamburger" class="hamburger-btn">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+
+            <div class="content-header">
+                <div class="top-bar">
+                    <div class="user-greeting">
+                        <h2>Welcome back, <span id="welcome-name">Investor</span></h2>
+                        <p id="dynamic-subtitle">Analyze institutional growth, review fiscal yields, and track active fund positions.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="search-wrapper">
+                            <i class="material-icons">search</i>
+                            <input type="text" placeholder="Search funds, ticker assets, or invoices...">
+                        </div>
+
+                        <div class="icon-group">
+                            <div class="action-btn notification">
+                                <i class="material-icons">notifications_none</i>
+                                <span class="dot"></span>
+                            </div>
+                            <div class="action-btn settings">
+                                <i class="material-icons">settings</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 1: PORTFOLIO OVERVIEW -->
+            <div id="overview" class="view-content active-view">
+                
+                <!-- PORTFOLIO COUNTERS GRID -->
+                <section class="customer-stats-grid" data-aos="fade-up">
+                    <div class="cust-stat-card">
+                        <div class="stat-icon-circle blue">
+                            <i class="material-icons">account_balance_wallet</i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Monitored Funds</p>
+                        </div>
+                        <div class="stat-tag">+2 watched</div>
+                    </div>
+
+                    <div class="cust-stat-card">
+                        <div class="stat-icon-circle green">
+                            <i class="material-icons">assignment_turned_in</i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>03</h3>
+                            <p>Tax Forms Ready</p>
+                        </div>
+                        <div class="stat-tag">Q2 Audit Valid</div>
+                    </div>
+
+                    <div class="cust-stat-card">
+                        <div class="stat-icon-circle orange">
+                            <i class="material-icons">hourglass_empty</i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>$85K</h3>
+                            <p>Pending Transfers</p>
+                        </div>
+                        <div class="stat-tag pending">Clearing Wire</div>
+                    </div>
+                </section>
+
+                <!-- HIGH-YIELD INVESTMENT MATCHES -->
+                <section class="recommended-section" data-aos="fade-up" data-aos-delay="100">
+                    <div class="section-title-area">
+                        <h3>Recommended Asset Allocations</h3>
+                        <a href="./404.html" class="view-all">All Capital Assets <i class="material-icons">east</i></a>
+                    </div>
+
+                    <div class="property-scroll-container">
+                        <div class="prop-mini-card">
+                            <div class="prop-img">
+                                <img src="./1.webp" alt="Assets">
+                                <span class="price-tag">$4,250,000</span>
+                            </div>
+                            <div class="prop-desc">
+                                <h4>Global Aggressive Equity</h4>
+                                <p><i class="material-icons">insights</i> Institutional Class A</p>
+                                <div class="prop-specs">
+                                    <span><i class="material-icons">trending_up</i> +14.2% YTD</span>
+                                    <span><i class="material-icons">shield</i> Low Risk</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-mini-card">
+                            <div class="prop-img">
+                                <img src="./2.webp" alt="Assets">
+                                <span class="price-tag">$2,850,000</span>
+                            </div>
+                            <div class="prop-desc">
+                                <h4>Tech Ventures Capital Fund</h4>
+                                <p><i class="material-icons">biotech</i> Silicon Valley Seed</p>
+                                <div class="prop-specs">
+                                    <span><i class="material-icons">trending_up</i> +22.8% YTD</span>
+                                    <span><i class="material-icons">error_outline</i> High Vol</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-mini-card">
+                            <div class="prop-img">
+                                <img src="./3.webp" alt="Assets">
+                                <span class="price-tag">$1,950,000</span>
+                            </div>
+                            <div class="prop-desc">
+                                <h4>Sovereign Real Estate Trust</h4>
+                                <p><i class="material-icons">corporate_fare</i> Commercial Debt</p>
+                                <div class="prop-specs">
+                                    <span><i class="material-icons">trending_up</i> +8.5% YTD</span>
+                                    <span><i class="material-icons">monetization_on</i> Dividends</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FINANCIAL TRENDS & COMPARISONS -->
+                <section class="market-comparison-grid">
+                    <div class="market-card" data-aos="fade-right">
+                        <div class="card-header">
+                            <div class="header-text">
+                                <h3>Portfolio ROI Matrix</h3>
+                                <p>Net valuation change over last <span>6 fiscal periods</span></p>
+                            </div>
+                            <div class="trend-indicator up">
+                                <i class="material-icons">trending_up</i>
+                                <span>+4.5%</span>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <div class="glass-chart-bg">
+                                <div class="chart-label">Capital Appreciation Trajectory</div>
+                                <div class="bar-container">
+                                    <div class="bar" style="height: 40%"></div>
+                                    <div class="bar" style="height: 60%"></div>
+                                    <div class="bar" style="height: 55%"></div>
+                                    <div class="bar" style="height: 80%"></div>
+                                    <div class="bar active" style="height: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-card" data-aos="fade-left">
+                        <div class="card-header">
+                            <h3>Asset Yield Comparison</h3>
+                            <button class="btn btn-primary" onclick="window.location.href='./404.html'">All Variables</button>
+                        </div>
+                        <div class="compare-list">
+                            <div class="compare-item">
+                                <img src="./4.webp" alt="Asset">
+                                <div class="item-info">
+                                    <strong>Aggressive Equity</strong>
+                                    <span>14.2% • Liquid</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="item-info text-right">
+                                    <strong>Real Estate Trust</strong>
+                                    <span>8.5% • Fixed Yield</span>
+                                </div>
+                                <img src="./house 5.webp" alt="Asset">
+                            </div>
+                        </div>
+                        <button class="btn-primary-outline w-100" onclick="window.location.href='./404.html'">Examine Allocation Weights</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 2: SAVED FUNDS -->
+            <div id="saved-funds" class="view-content">
+                <div class="explanation-card" data-aos="fade-up">
+                    <h2 style="color: #3b82f6;"><i class="material-icons">favorite_border</i> Bookmarked Micro-Portfolios</h2>
+                    <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 15px 0;">
+                    <p>
+                        Tracked investment products appear here. This vault lets clients monitor real-time compound pricing vectors, index variances, and historical dividend payments prior to authorizing capital injection orders.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW 3: CONSULTATIONS -->
+            <div id="consultations" class="view-content">
+                <div class="explanation-card" data-aos="fade-up">
+                    <h2 style="color: #10b981;"><i class="material-icons">calendar_month</i> Account Audits & Strategy Calls</h2>
+                    <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 15px 0;">
+                    <p>
+                        Review planned sessions with your assigned Wealth Management Representative. This window manages secure video links, calendar locks, and asset-balancing paperwork required for upcoming quarterly tax strategy adjustments.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW 4: ADVISOR CHAT -->
+            <div id="advisor-chat" class="view-content">
+                <div class="explanation-card" data-aos="fade-up">
+                    <h2 style="color: #f59e0b;"><i class="material-icons">chat_bubble_outline</i> Encrypted CPA Communications</h2>
+                    <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 15px 0;">
+                    <p>
+                        Direct end-to-end communication matrix connecting your portal with certified public accountants. Use this interface to clarify processing fees, submit corporate balance sheets, or resolve execution discrepancies safely.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW 5: MARKET ALERTS -->
+            <div id="market-alerts" class="view-content">
+                <div class="explanation-card" data-aos="fade-up">
+                    <h2 style="color: #ef4444;"><i class="material-icons">notifications_none</i> Quantitative Market Risk Alerts</h2>
+                    <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 15px 0;">
+                    <p>
+                        Automated threshold warnings triggered by macroeconomic index shifts. Configure baseline asset parameters to receive immediate push flags regarding federal rate adjustments, global capital flows, and ledger audit anomalies.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+        <div id="sidebar-overlay" class="overlay"></div>
+
+    </section>
+
+    <!-- CORE SPA IMPLEMENTATION ENGINE -->
+    <script>
+        function switchView(viewId, clickedTab) {
+            // Hide all sub-views 
+            const views = document.querySelectorAll('.view-content');
+            views.forEach(view => view.classList.remove('active-view'));
+
+            // Display targeted container module
+            const targetView = document.getElementById(viewId);
+            if(targetView) {
+                targetView.classList.add('active-view');
+            }
+
+            // Move active indicator styling on sidebars
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            clickedTab.classList.add('active');
+
+            // Route adaptive subtitles based on tab triggers
+            const subtitle = document.getElementById('dynamic-subtitle');
+            if (viewId === 'overview') {
+                subtitle.textContent = "Analyze institutional growth, review fiscal yields, and track active fund positions.";
+            } else if (viewId === 'saved-funds') {
+                subtitle.textContent = "A curated shortlist of highly scalable investment funds under monitoring.";
+            } else if (viewId === 'consultations') {
+                subtitle.textContent = "Coordinate schedules with your corporate wealth manager and accounting reps.";
+            } else if (viewId === 'advisor-chat') {
+                subtitle.textContent = "Private real-time messenger matrix for regulatory file transmission.";
+            } else if (viewId === 'market-alerts') {
+                subtitle.textContent = "Live technical monitoring and compliance parameter adjustments.";
+            }
+
+            // Sync structural entry animations smoothly
+            if(window.AOS) {
+                AOS.refresh();
+            }
+        }
+
+        // Responsive Sidebar Drawer Mechanics
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.getElementById('hamburger');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('mobile-active');
+                overlay.classList.toggle('visible');
+
+                const icon = hamburger.querySelector('i');
+                icon.textContent = sidebar.classList.contains('mobile-active') ? 'close' : 'menu';
+            };
+
+            hamburger.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+        });
+
+        // Sync Global User Identity Tokens
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedEmail = localStorage.getItem('loggedInUserEmail');
+            const emailDisplayElement = document.getElementById('user-display-email');
+
+            if (savedEmail && emailDisplayElement) {
+                emailDisplayElement.textContent = savedEmail;
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 600,
+            easing: 'ease-in-out',
+            once: true,
+        });
+    </script>
+
+</body>
+</html>

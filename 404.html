@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance & Accounting</title>
+    <link rel="icon" href="./bg remove.webp">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./root.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <style>
+        .error-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #111b2c 0%, #0b1020 100%);
+            text-align: center;
+        }
+
+        .error-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- House Animation --- */
+        .house-animation {
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .floating-house {
+            font-size: 100px;
+            color: var(--primary-color);
+            position: relative;
+            animation: floatHouse 3s ease-in-out infinite;
+        }
+
+        .magnifying-glass {
+            position: absolute;
+            top: 20px;
+            right: -20px;
+            font-size: 40px;
+            color: var(--secondary-color);
+            animation: scan 4s linear infinite;
+        }
+
+        .shadow {
+            width: 80px;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            margin-top: 20px;
+            animation: shadowScale 3s ease-in-out infinite;
+        }
+
+        /* --- Animations --- */
+        @keyframes floatHouse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes shadowScale {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, 20px);
+            }
+
+            50% {
+                transform: translate(0, 40px);
+            }
+
+            75% {
+                transform: translate(-20px, 20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        /* --- Text Styles --- */
+        .error-code {
+            font-size: 8rem;
+            font-weight: 900;
+            color: var(--bg-hover);
+            /* Light blue tint */
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .error-content h1{
+            color: var(--secondary-color);
+
+        }
+
+        .error-content h2 {
+            font-size: var(--fs-h2);
+            margin-bottom: 15px;
+            color :whitesmoke;
+        }
+
+        .error-content p {
+            color: white;
+            margin-bottom: 30px;
+
+        }
+
+        .error-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* --- Media Query: 768px --- */
+        @media screen and (max-width: 768px) {
+            .error-code {
+                font-size: 5rem;
+            }
+
+            .error-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .error-btns {
+                flex-direction: column;
+            }
+
+            .error-btns .btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+
+
+
+
+
+    <section class="error-page">
+        <div class="container">
+            <div class="error-wrapper">
+                <div class="house-animation">
+                    <div class="floating-house">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="magnifying-glass">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="shadow"></div>
+                </div>
+
+                <div class="error-content">
+                    <h1 class="error-code">404</h1>
+                    <h2>Lost in the Neighborhood?</h2>
+                    <p>We couldn't find the property or page you were looking for. It might have been sold, moved, or
+                        never existed in this zip code.</p>
+
+                    <div class="error-btns">
+                        <button type="button" onclick="history.back()" class="btn btn-primary">Go Back</button>
+                        <a href="index.html" class="btn btn-primary">Back to Homepage</a>
+                        <!-- <a href="#" class="btn btn-outline">Search Properties</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <script>
+
+        document.addEventListener('mousemove', (e) => {
+            const house = document.querySelector('.floating-house');
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+
+            // Subtle tilt based on mouse movement
+            house.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg) translateY(-10px)`;
+        });
+
+    </script>
+
+</body>
+
+</html>

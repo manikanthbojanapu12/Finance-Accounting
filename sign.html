@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance & Accounting</title>
+    <link rel="icon" href="./bg remove.webp">
+
+    <link rel="stylesheet" href="sign.css">
+    <link rel="stylesheet" href="./root.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Ensures the buttons center perfectly and back links look uniform */
+        .auth-section form {
+            display: flex;
+            flex-direction: column;
+        }
+        .auth-section .btn-primary {
+            margin: 15px auto 0 auto;
+            display: block;
+            width: fit-content;
+            min-width: 150px;
+        }
+        .back-home-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .back-home-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-page-wrapper">
+        <div class="auth-bg-animation"></div>
+        <div class="auth-overlay"></div>
+
+        <div class="auth-container">
+
+            <!-- SIGN UP BOX -->
+            <div class="auth-section" id="signup-box">
+                <h2>Create <span>Customer</span> Account</h2>
+
+                <form id="signup-form" onsubmit="handleSignup(event)">
+                    <div class="input-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <select id="reg-role" required>
+                            <option value="">Select User Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="customer">Customer</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" id="reg-pass" placeholder="Password" required> 
+                        <i class="material-icons toggle-pass" onclick="togglePass('reg-pass')">visibility_off</i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" id="reg-confirm-pass" placeholder="Confirm Password" required> 
+                        <i class="material-icons toggle-pass" onclick="togglePass('reg-confirm-pass')">visibility_off</i>
+                    </div>
+
+                    <!-- Centered Button -->
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showAuth('login')">Login</a></p>
+                
+                <!-- Go to Home Link -->
+                <a href="./index.html" class="back-home-link"><i class="fa-solid fa-house"></i> Go to Home</a>
+            </div>
+
+            <!-- LOGIN BOX (UPDATED WITH ROLE DROPDOWN) -->
+            <div class="auth-section" id="login-box" style="display: none;">
+                <h2>Welcome <span>Back</span></h2>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+
+                    <!-- Added Role Field for Login -->
+                    <div class="input-group">
+                        <select id="login-role" required>
+                            <option value="">Select User Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="customer">Customer</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" id="log-pass" placeholder="Password" required> 
+                        <i class="material-icons toggle-pass" onclick="togglePass('log-pass')">visibility_off</i>
+                    </div>
+
+                    <div class="forgot-link">
+                        <a href="#" onclick="showAuth('forgot')">Forgot Password?</a>
+                    </div>
+
+                    <!-- Centered Button -->
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+
+                <p class="auth-switch">New here? <a href="#" onclick="showAuth('signup')">Create Account</a></p>
+                
+                <!-- Back to Home Link -->
+                <a href="./index.html" class="back-home-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+
+            <!-- FORGOT PASSWORD BOX -->
+            <div class="auth-section" id="forgot-box" style="display: none;">
+                <h2>Reset <span>Password</span></h2>
+
+                <form onsubmit="handleForgot(event)">
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+
+                    <!-- Centered Button -->
+                    <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                </form>
+
+                <a href="#" class="back-to-login" onclick="showAuth('login')">Back to Login</a>
+                <a href="./index.html" class="back-home-link"><i class="fa-solid fa-house"></i> Go to Home</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Switch between forms
+        function showAuth(type) {
+            document.getElementById("signup-box").style.display = "none";
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("forgot-box").style.display = "none";
+
+            document.getElementById(type + "-box").style.display = "block";
+        }
+
+        // Password Toggle
+        function togglePass(id) {
+            const input = document.getElementById(id);
+            const icon = event.target;
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.textContent = "visibility";
+            } else {
+                input.type = "password";
+                icon.textContent = "visibility_off";
+            }
+        }
+
+        // Signup (Standard local simulation storage)
+        function handleSignup(e) {
+            e.preventDefault();
+
+            const name = document.querySelector("#signup-form input[type='text']").value;
+            const email = document.querySelector("#signup-form input[type='email']").value;
+            const role = document.getElementById("reg-role").value;
+            const pass = document.getElementById("reg-pass").value;
+            const confirm = document.getElementById("reg-confirm-pass").value;
+
+            // Name validation (only alphabets)
+            const nameRegex = /^[A-Za-z ]+$/;
+            if (!nameRegex.test(name)) {
+                alert("Name should contain only alphabets");
+                return;
+            }
+
+            // Password match
+            if (pass !== confirm) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            // Store in localStorage
+            const user = { name, email, pass, role };
+            localStorage.setItem("user", JSON.stringify(user));
+
+            // Redirect directly to login view panel
+            showAuth("login");
+        }
+
+        // Login (UPDATED: Direct access based completely on selected role dropdown)
+        function handleLogin(e) {
+            e.preventDefault();
+
+            const email = document.querySelector("#login-form input[type='email']").value;
+            const role = document.getElementById("login-role").value;
+
+            // Removed credentials validation completely. Bypass mode enabled.
+            localStorage.setItem('loggedInUserEmail', email);
+            localStorage.setItem('userRole', role);
+
+            // Immediate redirect purely based on the selected login dropdown role
+            if (role === "admin") {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "customer.html";
+            }
+        }
+
+        // Forgot Password -> Direct Redirect to 404 Page
+        function handleForgot(e) {
+            e.preventDefault();
+            window.location.href = "./404.html";
+        }
+    </script>
+
+</body>
+</html>
